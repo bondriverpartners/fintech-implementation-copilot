@@ -31,23 +31,23 @@ Results are displayed in a browser interface with status indicators and structur
 
 ## Live Demo
 
-https://fintech-implementation-copilot-production.up.railway.app/
+[Open the live demo](https://fintech-implementation-copilot-production.up.railway.app/)
 
 ---
 
 ## Why It Exists
 
-After managing fintech implementations at KPMG and Accenture, I spent more time 
-writing status updates than solving problems.
+Fintech implementations generate a constant stream of meeting notes, status updates, risks, dependencies, and follow-up tasks. Turning those discussions into a clear view of delivery health is valuable—but often manual and repetitive.
 
-This tool automates the first-pass analysis layer - transforming unstructured 
-meeting notes into executive summaries, risks, blockers, dependencies, and action items.
+AI Fintech Implementation Copilot provides an AI-assisted first-pass analysis layer for implementation teams. It converts unstructured meeting notes into a structured implementation view: project status, executive summary, risks, blockers, dependencies, and action items.
+
+It is designed to support—not replace—the judgment of implementation managers, program managers, and client-delivery leads. The goal is to reduce time spent synthesizing notes and preparing status updates so teams can focus on resolving issues and moving delivery forward.
 
 Built by Bond River Partners.
 
 ---
 
-## Architecture
+## Application Structure
 
 The application has three layers:
 
@@ -64,6 +64,7 @@ The application has three layers:
 ### Current Features
 
 * Meeting note ingestion
+* Three preloaded demo scenarios: ON TRACK, AT RISK, and DELAYED
 * GPT-5 powered analysis
 * Executive summary generation
 * Risk identification
@@ -214,17 +215,21 @@ The prompt is designed to identify implementation risks, blockers, dependencies,
 
 ---
 
-## Future Roadmap
+## Project Status
+
+### Completed
 
 * [x] GPT-5 implementation analysis
 * [x] Railway deployment
 * [x] Status badges
 * [x] Loading state
+* [x] Preloaded demo scenarios
 
 ### Planned Enhancements
 
 * [ ] Post-Redirect-Get (PRG) pattern
 * [ ] AJAX/fetch-based updates
+* [ ] One-click “Analyze this demo” flow
 * [ ] Structured dashboard cards
 * [ ] Enhanced status visualization
 * [ ] Historical analysis tracking
