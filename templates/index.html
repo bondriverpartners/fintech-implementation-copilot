@@ -59,6 +59,24 @@
             color: #721c24;
         }
 
+        .demo-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            margin-bottom: 30px;
+        }
+
+        .demo-button {
+            display: inline-block;
+            padding: 10px 16px;
+            border: 1px solid #777;
+            border-radius: 4px;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
         .intro {
         margin-bottom: 25px;
         }
@@ -94,6 +112,10 @@
             margin: 0;
         }
 
+        #demo-scenarios {
+            margin-top: 25px;
+        }
+
     </style>
 </head>
 <body>
@@ -114,7 +136,7 @@
         </p>
         
     </div>
-
+      
     <h2>Meeting Notes</h2>
 
     <form method="POST">
@@ -124,7 +146,7 @@
             rows="10"
             cols="80"
             placeholder="Paste meeting notes here..."
-        ></textarea>
+        >{{ meeting_notes }}</textarea>
 
         <br><br>
 
@@ -134,7 +156,17 @@
 
     </form>
     
-{% if meeting_notes %}
+    <section id="demo-scenarios">
+        <h2>Choose a Demo Scenario</h2>
+
+        <div class="demo-buttons">
+            <a class="demo-button" href="{{ url_for('demo', scenario='on-track') }}">🟢 ON TRACK</a>
+            <a class="demo-button" href="{{ url_for('demo', scenario='at-risk') }}">🟡 AT RISK</a>
+            <a class="demo-button" href="{{ url_for('demo', scenario='delayed') }}">🔴 DELAYED</a>
+        </div>
+    </section>      
+
+{% if analysis %}
 
     <h2>Submitted Notes</h2>
 

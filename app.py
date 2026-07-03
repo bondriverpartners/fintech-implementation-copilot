@@ -8,6 +8,49 @@ app = Flask(__name__)
 
 app.secret_key = "replace-this-later"
 
+# Sample meeting notes used for Demo Mode
+# Sample meeting notes used for Demo Mode
+DEMO_NOTES = {
+    "on-track": """
+Weekly implementation status review. Engineering completed API integration testing this week, and the client security review has been completed and approved. User Acceptance Testing is scheduled to begin Monday with all test scripts finalized. The implementation remains on schedule for the June 30 go-live date. No significant risks, blockers, or outstanding dependencies were identified during the meeting. Sarah will facilitate the UAT kickoff meeting on Monday, and Mike will distribute the final deployment checklist before go-live.
+""",
+
+    "at-risk": """
+Attendees: PMO, Client Operations, Engineering, Vendor Team
+
+Engineering completed ACH payment workflow testing and reported no critical defects.
+
+Client Operations confirmed account onboarding procedures are complete.
+
+The team identified one risk related to delayed SSO configuration from the client's IT department.
+
+Vendor representatives indicated production readiness testing cannot begin until SSO is finalized.
+
+Current go-live date remains July 1, but delays to SSO could impact the schedule.
+
+Action Items:
+- Client IT to complete SSO setup by Friday.
+- Vendor team to schedule production readiness review.
+- PMO to track SSO dependency.
+""",
+
+    "delayed": """
+Attendees: PMO, Client Operations, Engineering, Vendor Team
+
+The team completed final production-readiness testing for the payments platform this week. During testing, Engineering identified a critical defect in the payment reconciliation process that causes certain transactions to be duplicated under high-volume conditions.
+
+The defect cannot be resolved before the planned July 1 go-live date. The steering committee agreed to postpone go-live by two weeks while Engineering develops and validates a fix.
+
+Client Operations will continue readiness activities, but production deployment cannot proceed until the defect is remediated and regression testing is complete.
+
+Action Items:
+- Engineering: Develop and unit-test the reconciliation defect fix by Wednesday.
+- Vendor Team: Complete regression testing after the fix is deployed to the test environment.
+- PMO: Update the integrated project plan and communicate the revised go-live date to stakeholders.
+- Client Operations: Update training and communications plans to reflect the revised go-live date.
+"""
+}
+
 load_dotenv()
 
 api_key = os.getenv("OPENAI_API_KEY")
@@ -214,6 +257,21 @@ def home():
 def new_analysis():
 
    session.clear()
+
+   return redirect(url_for("home"))
+
+@app.route("/demo/<scenario>")
+def demo(scenario):
+
+   session.clear()
+
+   meeting_notes = DEMO_NOTES[scenario]
+
+   print("\n=== DEMO MEETING NOTES ===")
+   print(meeting_notes)
+   print("=== END DEMO MEETING NOTES ===\n")
+
+   session["meeting_notes"] = meeting_notes
 
    return redirect(url_for("home"))
 
