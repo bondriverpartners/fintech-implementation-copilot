@@ -6,9 +6,10 @@
 
 ## Who This Is For
 
-- Implementation Managers
+- Implementation Leads and Implementation Managers
 - Program Managers
-- Client Delivery Leads at Financial Services Firms
+- Client Delivery Teams at Financial Services Firms
+- Fintech Operators
 
 ---
 
@@ -49,13 +50,21 @@ Built by Bond River Partners.
 
 ## Application Structure
 
-The application has three layers:
+The application is a small Flask web app with one primary page and two request flows:
 
-| Layer    | File         | What It Does                                               |
-| -------- | ------------ | ---------------------------------------------------------- |
-| Input    | `index.html` | Collects meeting notes from users                          |
-| Analysis | `app.py`     | Sends notes to GPT-5 and generates implementation analysis |
-| Display  | `index.html` | Renders status indicators and structured output            |
+### Request Flows
+
+1. **Analyze meeting notes:** A user pastes notes and submits the form. Flask sends the notes to GPT-5, receives structured analysis, and renders the results in the browser.
+
+2. **Load a demo scenario:** A user selects ON TRACK, AT RISK, or DELAYED. Flask loads the matching prewritten notes into the session, redirects to the home page, and displays those notes in the textarea for review or analysis.
+
+| Component | File | What It Does |
+| --- | --- | --- |
+| Browser interface | `templates/index.html` | Displays the meeting-notes form, demo scenario buttons, loading state, status badge, and structured analysis results |
+| Flask application | `app.py` | Handles page requests, demo scenario selection, session state, GPT-5 analysis, and renders data back to the browser |
+| Demo scenarios | `app.py` | Stores three preloaded sample note sets: ON TRACK, AT RISK, and DELAYED |
+| AI analysis | `app.py` | Sends submitted meeting notes to GPT-5 and formats the returned project analysis |
+| Session state | Flask `session` | Temporarily stores selected demo notes and the latest analysis data between requests |
 
 ---
 
@@ -64,7 +73,7 @@ The application has three layers:
 ### Current Features
 
 * Meeting note ingestion
-* Three preloaded demo scenarios: ON TRACK, AT RISK, and DELAYED
+* Three session-backed preloaded demo scenarios: ON TRACK, AT RISK, and DELAYED
 * GPT-5 powered analysis
 * Executive summary generation
 * Risk identification
@@ -140,28 +149,46 @@ Action Items:
 ## Architecture
 
 ```text
-+-------------------+
-| Meeting Notes     |
-+-------------------+
-          |
-          v
-+-------------------+
-| GPT-5 Analysis    |
-+-------------------+
-          |
-          v
-+-------------------+
-| Status Assessment |
-| Risks             |
-| Blockers          |
-| Dependencies      |
-| Action Items      |
-+-------------------+
-          |
-          v
-+-------------------+
-| Browser UI        |
-+-------------------+
+                         +----------------------+
+                         |      Browser UI      |
+                         |   templates/index.html|
+                         +----------+-----------+
+                                    |
+              +---------------------+----------------------+
+              |                                            |
+              v                                            v
++---------------------------+              +---------------------------+
+| Paste Meeting Notes       |              | Choose Demo Scenario       |
+| Click "Analyze Notes"     |              | ON TRACK / AT RISK /       |
++-------------+-------------+              | DELAYED                    |
+              |                            +-------------+-------------+
+              |                                          |
+              v                                          v
++-----------------------------------------------------------------------+
+|                           Flask Application                           |
+|                                app.py                                 |
+|                                                                       |
+|  home() route: receives submitted notes and requests GPT-5 analysis  |
+|  demo() route: loads matching prewritten notes into Flask session     |
++-------------------------------+---------------------------------------+
+                                |
+                +---------------+----------------+
+                |                                |
+                v                                v
++-------------------------------+    +-------------------------------+
+| Flask Session                 |    | GPT-5 Analysis                |
+| Selected demo notes and       |    | Status, executive summary,    |
+| latest analysis data          |    | risks, blockers, dependencies,|
++---------------+---------------+    | and action items               |
+                |                    +---------------+---------------+
+                +--------------------+---------------+
+                                     |
+                                     v
+                         +----------------------+
+                         | Browser Rendering    |
+                         | Status badge and     |
+                         | structured results   |
+                         +----------------------+
 ```
 
 ---
