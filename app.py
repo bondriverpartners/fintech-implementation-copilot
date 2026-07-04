@@ -67,7 +67,7 @@ print(
 @app.route("/", methods=["GET", "POST"])
 def home():
    
-   debug_mode = True
+   debug_mode = False
 
    print(request.method)
 
