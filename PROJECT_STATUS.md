@@ -1,4 +1,4 @@
-# Project Handoff — AI Fintech Implementation Copilot
+# Project Status — AI Fintech Implementation Copilot
 
 ## Purpose
 
@@ -74,7 +74,8 @@ For the detailed architecture diagram and setup instructions, see `README.md`.
 | `templates/index.html` | Browser UI, form, demo buttons, loading state, and analysis rendering |
 | `README.md` | Product overview, setup instructions, architecture, and roadmap |
 | `PRODUCT_VISION.md` | Product purpose, audience, and positioning |
-| `PROJECT_HANDOFF.md` | Current project state and guidance for future work |
+| `PROJECT_STATUS.md` | Current project state and guidance for future work |
+| `screenshots/` | README images showing the landing page and all three demo-result states |
 
 ## Recent Completed Work
 
@@ -90,23 +91,28 @@ Recent commits:
 - `695ccb6` — Clarify project status in README
 - `6f06bf7` — Add demo scenarios and polish demo UI
 
-## Current Focus: Presentation and Distribution
+## Presentation and Distribution Status
 
-The next work is not feature development. Priorities are:
+Completed:
 
-1. Test the Railway deployment as a visitor in a private/incognito browser window.
-2. Capture clean screenshots:
-   - Landing page with demo buttons
-   - ON TRACK analysis result
-   - AT RISK analysis result
-   - DELAYED analysis result
-3. Add selected screenshots to the GitHub README.
-4. Polish the GitHub repository description and live-demo link.
-5. Create project language for:
-   - Resume
-   - Job applications
-   - LinkedIn or portfolio
-   - Interview walkthroughs
+- Tested the Railway deployment in a private/incognito browser window.
+- Hid Raw Analysis (Debug) from the public demo while retaining the existing debug conditional for local troubleshooting.
+- Captured clean screenshots for:
+  - Landing page with demo buttons
+  - ON TRACK analysis result
+  - AT RISK analysis result
+  - DELAYED analysis result
+- Added the screenshots to the GitHub README.
+- Added a live-demo callout and screenshot gallery to the README.
+- Updated the GitHub repository description, website link, and topics.
+
+Current next step:
+
+- Create reusable project language for:
+  - Resume
+  - Job applications
+  - LinkedIn or portfolio
+  - Interview walkthroughs
 
 ## Planned Enhancements — Not Current Work
 
@@ -126,3 +132,9 @@ These are future roadmap items, not requirements for V1:
 - Proceed one step at a time for code, terminal commands, and Git changes.
 - Confirm the current code before proposing changes.
 - Prefer finishing and presenting the existing project over adding new features.
+
+## Previous repository description
+AI-powered copilot for fintech implementation teams — extracts risks, action items, and executive summaries from project documents
+
+## Current repository description
+AI-powered copilot that turns fintech implementation meeting notes into project status, risks, blockers, dependencies, and action items.
