@@ -32,7 +32,29 @@ Results are displayed in a browser interface with status indicators and structur
 
 ## Live Demo
 
-[Open the live demo](https://fintech-implementation-copilot-production.up.railway.app/)
+Try the deployed application: [AI Fintech Implementation Copilot on Railway](https://fintech-implementation-copilot-production.up.railway.app/)
+
+Use the built-in demo scenarios to see how the copilot analyzes implementation meeting notes across **ON TRACK**, **AT RISK**, and **DELAYED** project states.
+
+---
+
+## Screenshots
+
+### Landing Page
+
+![AI Fintech Implementation Copilot landing page](screenshots/landing-page.png)
+
+### ON TRACK
+
+![ON TRACK analysis result](screenshots/on-track-result.png)
+
+### AT RISK
+
+![AT RISK analysis result](screenshots/at-risk-result.png)
+
+### DELAYED
+
+![DELAYED analysis result](screenshots/delayed-result.png)
 
 ---
 
