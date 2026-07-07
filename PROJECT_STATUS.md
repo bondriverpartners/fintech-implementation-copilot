@@ -105,19 +105,28 @@ Completed:
 - Added the screenshots to the GitHub README.
 - Added a live-demo callout and screenshot gallery to the README.
 - Updated the GitHub repository description, website link, and topics.
+- Created reusable project language for:
+  - Portfolio
+  - Resume
+  - Job applications
+  - LinkedIn
+  - Interview walkthroughs
+- Completed final public-demo QA of the Railway deployment in incognito and on mobile:
+  - Verified landing page, meeting-notes input, Analyze button, demo scenarios, and footer
+  - Tested ON TRACK, AT RISK, and DELAYED through the full analysis flow
+  - Verified status badges, matching summary styling, structured output sections, reset flow, and loading state
+  - Verified mobile layout and result readability with no horizontal scrolling
+  - No public-facing defects identified
 
 Current next step:
 
-- Create reusable project language for:
-  - Resume
-  - Job applications
-  - LinkedIn or portfolio
-  - Interview walkthroughs
+- Add the project to the personal website and Bond River Partners website.
 
 ## Planned Enhancements — Not Current Work
 
 These are future roadmap items, not requirements for V1:
 
+- Configurable approved LLM model setting, with model metadata stored for each analysis
 - Post-Redirect-Get (PRG) pattern
 - AJAX/fetch-based updates
 - One-click “Analyze this demo” flow
@@ -125,6 +134,20 @@ These are future roadmap items, not requirements for V1:
 - Enhanced status visualization
 - Historical analysis tracking
 - Executive reporting exports
+
+## Future Product Directions — Beyond V2
+
+These are longer-term product directions, not near-term roadmap commitments:
+
+- Reusable implementation-analysis skills or playbooks, inspired by the “skills” pattern in AI assistants
+- Specialized AI agents for risk management, dependency tracking, action-item follow-up, and executive reporting
+- Persistent project memory across meetings, analyses, decisions, risks, and action items
+- Secure connectors to delivery systems such as Jira, Notion, Slack, and related implementation tools
+- Evidence-backed verification that compares AI-generated project updates against approved project sources, surfaces supporting evidence and conflicts, and routes findings for human review
+- Automated validation against approved authoritative systems of record, with source-level evidence, discrepancy detection, and human review before project records or communications are updated
+- Configurable LLM model selection using a governed allowlist of approved models, common structured-output validation, prompt/version tracking, cost and reliability controls, and role-based access for workspace administrators
+- Side-by-side LLM output comparison using the same saved implementation input, with model and prompt-version metadata, structured field-level differences, and human review to support evaluation and model-selection decisions
+- Controlled LLM evaluation using synthetic or anonymized implementation scenarios to measure output quality across project conditions, model versions, prompts, and structured extraction tasks
 
 ## Working Preferences
 
