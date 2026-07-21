@@ -66,7 +66,7 @@ AI Fintech Implementation Copilot provides an AI-assisted first-pass analysis la
 
 It is designed to support—not replace—the judgment of implementation managers, program managers, and client-delivery leads. The goal is to reduce time spent synthesizing notes and preparing status updates so teams can focus on resolving issues and moving delivery forward.
 
-Built by Bond River Partners.
+A Bond River Partners tool.
 
 ---
 
@@ -225,7 +225,7 @@ Action Items:
 ### Setup
 
 ```bash
-git clone https://github.com/davidlb-dev/fintech-implementation-copilot.git
+git clone https://github.com/bondriverpartners/fintech-implementation-copilot.git
 cd fintech-implementation-copilot
 
 python3 -m venv venv
@@ -297,6 +297,6 @@ The prompt is designed to identify implementation risks, blockers, dependencies,
 
 ---
 
-## Author
+## Developed By
 
-David Boadita — [Bond River Partners](https://bondriverpartners.net/)
+Developed by David Boadita, [Bond River Partners](https://bondriverpartners.net/).
