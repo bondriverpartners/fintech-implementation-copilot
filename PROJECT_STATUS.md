@@ -24,7 +24,7 @@ Do not begin new feature development unless explicitly requested. The current fo
 ## Live Links
 
 - Live demo: https://fintech-implementation-copilot-production.up.railway.app/
-- GitHub repository: https://github.com/davidlb-dev/fintech-implementation-copilot
+- GitHub repository: https://github.com/bondriverpartners/fintech-implementation-copilot
 - Product vision: `PRODUCT_VISION.md`
 
 ## Current Functionality
@@ -161,3 +161,23 @@ AI-powered copilot for fintech implementation teams — extracts risks, action i
 
 ## Current repository description
 AI-powered copilot that turns fintech implementation meeting notes into project status, risks, blockers, dependencies, and action items.
+
+## Deployment
+
+Current Platform
+- Railway (production)
+- Flask application configured to run:
+  - locally using the default development port
+  - in production using the PORT environment variable
+
+Deployment History
+- Evaluated Render during the initial deployment phase.
+- Deployment troubleshooting on Render consumed more time than desired.
+- Standardized on Railway to keep development focused on application functionality.
+- Successfully deployed, configured, and production-tested the application on Railway.
+
+Future Considerations
+- Investigate restoring Railway deployment if suspended.
+- Evaluate Google Cloud Run as a low-cost alternative.
+- Evaluate AWS App Runner as an infrastructure-learning project after V1.
+- **V1.1:** Migrate the application from Railway to Google Cloud Run or AWS App Runner as a dedicated cloud deployment learning project, while preserving application functionality and documenting the migration process.

@@ -7,6 +7,6 @@ It is designed for implementation leads, project managers, client-delivery teams
 
 The product’s purpose is not to replace project judgment. It reduces the manual work of synthesizing meeting notes, maintaining delivery visibility, and preparing status updates—so implementation teams can focus on resolving issues and moving the work forward.
 
-## Author
+## Developed By
 
-David Boadita — [Bond River Partners](https://bondriverpartners.net/)
+Developed by David Boadita, [Bond River Partners](https://bondriverpartners.net/).
